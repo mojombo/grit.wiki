@@ -4,6 +4,10 @@ by *Tom Preston-Werner*, *Scott Chacon*, *Chris Wanstrath*
 
 "http://github.com/mojombo/grit/wikis":http://github.com/mojombo/grit/wikis
 
+h3. RDoc:
+
+"http://gitrdoc.com/mojombo/grit/tree/master/":http://gitrdoc.com/mojombo/grit/tree/master/
+
 h3. DESCRIPTION:
 
 Grit is a Ruby library for extracting information from a git repository in and
