@@ -19,13 +19,9 @@ h3. INSTALL:
 
 h3. SOURCE:
 
-Grit's git repo is available on GitHub, which can be browsed at:
+Grit's git repo is available on GitHub, which can be browsed at: "http://github.com/mojombo/grit":http://github.com/mojombo/grit
 
-"http://github.com/mojombo/grit":http://github.com/mojombo/grit
-
-and cloned from:
-
-"git://github.com/mojombo/grit.git":git://github.com/mojombo/grit.git
+and cloned from: "git://github.com/mojombo/grit.git":git://github.com/mojombo/grit.git
 
 h2. USAGE:
 
@@ -57,10 +53,10 @@ objects.
 <pre>
 <notextile>
 # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
-        #&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;,
-        #&lt;Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493"&gt;,
-        #&lt;Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe"&gt;,
-        #&lt;Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9"&gt;]
+      #&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;,
+      #&lt;Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493"&gt;,
+      #&lt;Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe"&gt;,
+      #&lt;Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9"&gt;]
 </notextile>
 </pre>
 
@@ -86,9 +82,8 @@ h3. The Commit object
 
 Commit objects contain information about that commit.
 
-@head = repo.commits.first@
-
-@head.id@
+  head = repo.commits.first
+  head.id
 
 <pre><notextile>
 # =&gt; "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"
@@ -166,9 +161,9 @@ Once you have a tree, you can get the contents.
 
 <pre><notextile>
 # =&gt; [#&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;,
-        #&lt;Grit::Blob "81d2c27608b352814cbe979a6acd678d30219678"&gt;,
-        #&lt;Grit::Tree "c3d07b0083f01a6e1ac969a0f32b8d06f20c62e5"&gt;,
-        #&lt;Grit::Tree "4d00fe177a8407dbbc64a24dbfc564762c0922d8"&gt;]
+      #&lt;Grit::Blob "81d2c27608b352814cbe979a6acd678d30219678"&gt;,
+      #&lt;Grit::Tree "c3d07b0083f01a6e1ac969a0f32b8d06f20c62e5"&gt;,
+      #&lt;Grit::Tree "4d00fe177a8407dbbc64a24dbfc564762c0922d8"&gt;]
 </notextile></pre>
 
 This tree contains two Blob objects and two Tree objects. The trees are
@@ -204,7 +199,9 @@ You can also get a tree directly from the repo if you know its name.
 # =&gt; #&lt;Grit::Tree "master"&gt;
 </notextile>  
 
-@repo.tree("91169e1f5fa4de2eaea3f176461f5dc784796769")@
+<pre><notextile>
+repo.tree("91169e1f5fa4de2eaea3f176461f5dc784796769")
+</notextile></pre>
 
 <pre><notextile>
 # =&gt; #&lt;Grit::Tree "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;
@@ -256,7 +253,9 @@ You can get the data of a blob as a string.
 
 You can also get a blob directly from the repo if you know its name.
 
-@repo.blob("4ebc8aea50e0a67e000ba29a30809d0a7b9b2666")@
+<pre><notextile>
+repo.blob("4ebc8aea50e0a67e000ba29a30809d0a7b9b2666")
+</notextile></pre>
 
 <pre><notextile>
 # =&gt; #&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;
