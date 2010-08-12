@@ -1,7 +1,7 @@
-grit
-    by *Tom Preston-Werner*, *Chris Wanstrath*
+h2. grit
+by *Tom Preston-Werner*, *Chris Wanstrath*
 
-    http://github.com/mojombo/grit/wikis
+ "http://github.com/mojombo/grit/wikis":http://github.com/mojombo/grit/wikis
 
 h3. DESCRIPTION:
 
@@ -14,13 +14,13 @@ h3. REQUIREMENTS:
 
 h3. INSTALL:
 
-sudo gem install grit
+@sudo gem install grit@
 
 h3. SOURCE:
 
 Grit's git repo is available on GitHub, which can be browsed at:
 
-http://github.com/mojombo/grit
+"http://github.com/mojombo/grit":http://github.com/mojombo/grit
 
 and cloned from:
 
@@ -52,12 +52,12 @@ From the Repo object, you can get a list of commits as an array of Commit
 objects.
 
   @repo.commits@
-<pre>  # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
+<notextile>  # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
         #&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;,
         #&lt;Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493"&gt;,
         #&lt;Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe"&gt;,
         #&lt;Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9"&gt;]
-</pre>        
+</notextile>        
 Called without arguments, Repo#commits returns a list of up to ten commits
 reachable by the master branch (starting at the latest commit). You can ask
 for commits beginning at a different branch, commit, tag, etc.
@@ -80,35 +80,48 @@ h3. The Commit object
 
 Commit objects contain information about that commit.
 
-  head = repo.commits.first
+@head = repo.commits.first@
 
-  head.id
-  # =&gt; "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"
+@head.id@
+<notextile>
+# =&gt; "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"
+</notextile>
 
-  head.parents
-  # =&gt; [#&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;]
+@head.parents@
+<notextile>
+# =&gt; [#&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;]
+</notextile>  
 
-  head.tree
-  # =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
+@head.tree@
+<notextile>
+# =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
+</notextile>  
 
-  head.author
-  # =&gt; #&lt;Grit::Actor "Tom Preston-Werner &lt;tom@mojombo.com&gt;"&gt;
+@head.author@
+<notextile>
+# =&gt; #&lt;Grit::Actor "Tom Preston-Werner &lt;tom@mojombo.com&gt;"&gt;
+</notextile>
 
-  head.authored_date
-  # =&gt; Wed Oct 24 22:02:31 -0700 2007
+@head.authored_date@
+<notextile>
+# =&gt; Wed Oct 24 22:02:31 -0700 2007
+</notextile>
 
-  head.committer
-  # =&gt; #&lt;Grit::Actor "Tom Preston-Werner &lt;tom@mojombo.com&gt;"&gt;
+@head.committer@
+<notextile>
+# =&gt; #&lt;Grit::Actor "Tom Preston-Werner &lt;tom@mojombo.com&gt;"&gt;
+</notextile>
 
-  head.committed_date
-  # =&gt; Wed Oct 24 22:02:31 -0700 2007
+@head.committed_date@
+# =&gt; Wed Oct 24 22:02:31 -0700 2007
 
-  head.message
-  # =&gt; "add Actor inspect"
+
+@head.message@
+# =&gt; "add Actor inspect"
 
 You can traverse a commit's ancestry by chaining calls to #parents.
 
-  repo.commits.first.parents[0].parents[0].parents[0]
+@repo.commits.first.parents[0].parents[0].parents[0]@
 
 The above corresponds to master^^^ or master~3 in git parlance.
 
@@ -117,35 +130,43 @@ h3. The Tree object
 A tree records pointers to the contents of a directory. Let's say you want
 the root tree of the latest commit on the master branch.
 
-  tree = repo.commits.first.tree
-  # =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
+@tree = repo.commits.first.tree@
+<notextile>
+# =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
+</notextile>
 
-  tree.id
-  # =&gt; "3536eb9abac69c3e4db583ad38f3d30f8db4771f"
+@tree.id@
+<notextile>
+# =&gt; "3536eb9abac69c3e4db583ad38f3d30f8db4771f"
+</notextile>
 
 Once you have a tree, you can get the contents.
 
-  contents = tree.contents
+@contents = tree.contents@
+<notextile>
   # =&gt; [#&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;,
         #&lt;Grit::Blob "81d2c27608b352814cbe979a6acd678d30219678"&gt;,
         #&lt;Grit::Tree "c3d07b0083f01a6e1ac969a0f32b8d06f20c62e5"&gt;,
         #&lt;Grit::Tree "4d00fe177a8407dbbc64a24dbfc564762c0922d8"&gt;]
+</notextile>
 
 This tree contains two Blob objects and two Tree objects. The trees are
 subdirectories and the blobs are files. Trees below the root have additional
 attributes.
 
-  contents.last.name
-  # =&gt; "lib"
+@contents.last.name@
+# =&gt; "lib"
 
-  contents.last.mode
-  # =&gt; "040000"
+@contents.last.mode@
+# =&gt; "040000"
 
 There is a convenience method that allows you to get a named sub-object
 from a tree.
 
-  tree/"lib"
-  # =&gt; #&lt;Grit::Tree "e74893a3d8a25cbb1367cf241cc741bfd503c4b2"&gt;
+@tree/"lib"@
+<notextile>
+# =&gt; #&lt;Grit::Tree "e74893a3d8a25cbb1367cf241cc741bfd503c4b2"&gt;
+</notextile>
 
 You can also get a tree directly from the repo if you know its name.
 
