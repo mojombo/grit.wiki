@@ -54,20 +54,23 @@ objects.
 
 @repo.commits@
 
-<notextile>  # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
+<pre>
+<notextile>
+# =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
         #&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;,
         #&lt;Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493"&gt;,
         #&lt;Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe"&gt;,
         #&lt;Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9"&gt;]
 </notextile>
+</pre>
 
 Called without arguments, Repo#commits returns a list of up to ten commits
 reachable by the master branch (starting at the latest commit). You can ask
 for commits beginning at a different branch, commit, tag, etc.
 
-@repo.commits('mybranch')@
-@repo.commits('40d3057d09a7a4d61059bca9dca5ae698de58cbe')@
-@repo.commits('v0.1')@
+  repo.commits('mybranch')
+  repo.commits('40d3057d09a7a4d61059bca9dca5ae698de58cbe')
+  repo.commits('v0.1')
 
 You can specify the maximum number of commits to return.
 
@@ -87,21 +90,21 @@ Commit objects contain information about that commit.
 
 @head.id@
 
-<notextile>
+<pre><notextile>
 # =&gt; "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"
-</notextile>
+</notextile></pre>  
 
 @head.parents@
 
-<notextile>
+<pre><notextile>
 # =&gt; [#&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;]
-</notextile>  
+</notextile></pre>
 
 @head.tree@
 
-<notextile>
+<pre><notextile>
 # =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
-</notextile>  
+</notextile></pre>
 
 @head.author@
 
@@ -147,26 +150,26 @@ the root tree of the latest commit on the master branch.
 
 @tree = repo.commits.first.tree@
 
-<notextile>
+<pre><notextile>
 # =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
-</notextile>
+</notextile></pre>
 
 @tree.id@
 
-<notextile>
+<pre><notextile>
 # =&gt; "3536eb9abac69c3e4db583ad38f3d30f8db4771f"
-</notextile>
+</notextile></pre>
 
 Once you have a tree, you can get the contents.
 
 @contents = tree.contents@
 
-<notextile>
-  # =&gt; [#&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;,
+<pre><notextile>
+# =&gt; [#&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;,
         #&lt;Grit::Blob "81d2c27608b352814cbe979a6acd678d30219678"&gt;,
         #&lt;Grit::Tree "c3d07b0083f01a6e1ac969a0f32b8d06f20c62e5"&gt;,
         #&lt;Grit::Tree "4d00fe177a8407dbbc64a24dbfc564762c0922d8"&gt;]
-</notextile>
+</notextile></pre>
 
 This tree contains two Blob objects and two Tree objects. The trees are
 subdirectories and the blobs are files. Trees below the root have additional
@@ -189,9 +192,9 @@ from a tree.
 
 @tree/"lib"@
 
-<notextile>
+<pre><notextile>
 # =&gt; #&lt;Grit::Tree "e74893a3d8a25cbb1367cf241cc741bfd503c4b2"&gt;
-</notextile>
+</notextile></pre>
 
 You can also get a tree directly from the repo if you know its name.
 
@@ -203,9 +206,9 @@ You can also get a tree directly from the repo if you know its name.
 
 @repo.tree("91169e1f5fa4de2eaea3f176461f5dc784796769")@
 
-<notextile>
+<pre><notextile>
 # =&gt; #&lt;Grit::Tree "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;
-</notextile>
+</notextile></pre>
 
 h3. The Blob object
 
@@ -213,17 +216,17 @@ A blob represents a file. Trees often contain blobs.
 
 @blob = tree.contents.first@
 
-<notextile>
+<pre><notextile>
 # =&gt; #&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;
-</notextile>  
+</notextile></pre>
 
 A blob has certain attributes.
 
 @blob.id@
 
-<notextile>
+<pre><notextile>
 # =&gt; "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"
-</notextile>
+</notextile></pre>
 
 @blob.name@
 
@@ -255,9 +258,9 @@ You can also get a blob directly from the repo if you know its name.
 
 @repo.blob("4ebc8aea50e0a67e000ba29a30809d0a7b9b2666")@
 
-<notextile>
+<pre><notextile>
 # =&gt; #&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;
-</notextile>
+</notextile></pre>
 
 h2. LICENSE:
 
