@@ -1,3 +1,4 @@
+<notextile>
 grit
     by Tom Preston-Werner, Chris Wanstrath
     http://github.com/mojombo/grit/wikis
@@ -51,11 +52,11 @@ From the Repo object, you can get a list of commits as an array of Commit
 objects.
 
   repo.commits
-  # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
-        #&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;,
-        #&lt;Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493"&gt;,
-        #&lt;Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe"&gt;,
-        #&lt;Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9"&gt;]
+  # => [#<Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750">,
+        #<Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769">,
+        #<Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493">,
+        #<Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe">,
+        #<Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9">]
 
 Called without arguments, Repo#commits returns a list of up to ten commits
 reachable by the master branch (starting at the latest commit). You can ask
@@ -82,28 +83,28 @@ Commit objects contain information about that commit.
   head = repo.commits.first
 
   head.id
-  # =&gt; "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"
+  # => "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"
 
   head.parents
-  # =&gt; [#&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;]
+  # => [#<Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769">]
 
   head.tree
-  # =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
+  # => #<Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f">
 
   head.author
-  # =&gt; #&lt;Grit::Actor "Tom Preston-Werner &lt;tom@mojombo.com&gt;"&gt;
+  # => #<Grit::Actor "Tom Preston-Werner <tom@mojombo.com>">
 
   head.authored_date
-  # =&gt; Wed Oct 24 22:02:31 -0700 2007
+  # => Wed Oct 24 22:02:31 -0700 2007
 
   head.committer
-  # =&gt; #&lt;Grit::Actor "Tom Preston-Werner &lt;tom@mojombo.com&gt;"&gt;
+  # => #<Grit::Actor "Tom Preston-Werner <tom@mojombo.com>">
 
   head.committed_date
-  # =&gt; Wed Oct 24 22:02:31 -0700 2007
+  # => Wed Oct 24 22:02:31 -0700 2007
 
   head.message
-  # =&gt; "add Actor inspect"
+  # => "add Actor inspect"
 
 You can traverse a commit's ancestry by chaining calls to #parents.
 
@@ -117,73 +118,73 @@ A tree records pointers to the contents of a directory. Let's say you want
 the root tree of the latest commit on the master branch.
 
   tree = repo.commits.first.tree
-  # =&gt; #&lt;Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f"&gt;
+  # => #<Grit::Tree "3536eb9abac69c3e4db583ad38f3d30f8db4771f">
 
   tree.id
-  # =&gt; "3536eb9abac69c3e4db583ad38f3d30f8db4771f"
+  # => "3536eb9abac69c3e4db583ad38f3d30f8db4771f"
 
 Once you have a tree, you can get the contents.
 
   contents = tree.contents
-  # =&gt; [#&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;,
-        #&lt;Grit::Blob "81d2c27608b352814cbe979a6acd678d30219678"&gt;,
-        #&lt;Grit::Tree "c3d07b0083f01a6e1ac969a0f32b8d06f20c62e5"&gt;,
-        #&lt;Grit::Tree "4d00fe177a8407dbbc64a24dbfc564762c0922d8"&gt;]
+  # => [#<Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666">,
+        #<Grit::Blob "81d2c27608b352814cbe979a6acd678d30219678">,
+        #<Grit::Tree "c3d07b0083f01a6e1ac969a0f32b8d06f20c62e5">,
+        #<Grit::Tree "4d00fe177a8407dbbc64a24dbfc564762c0922d8">]
 
 This tree contains two Blob objects and two Tree objects. The trees are
 subdirectories and the blobs are files. Trees below the root have additional
 attributes.
 
   contents.last.name
-  # =&gt; "lib"
+  # => "lib"
 
   contents.last.mode
-  # =&gt; "040000"
+  # => "040000"
 
 There is a convenience method that allows you to get a named sub-object
 from a tree.
 
   tree/"lib"
-  # =&gt; #&lt;Grit::Tree "e74893a3d8a25cbb1367cf241cc741bfd503c4b2"&gt;
+  # => #<Grit::Tree "e74893a3d8a25cbb1367cf241cc741bfd503c4b2">
 
 You can also get a tree directly from the repo if you know its name.
 
   repo.tree
-  # =&gt; #&lt;Grit::Tree "master"&gt;
+  # => #<Grit::Tree "master">
 
   repo.tree("91169e1f5fa4de2eaea3f176461f5dc784796769")
-  # =&gt; #&lt;Grit::Tree "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;
+  # => #<Grit::Tree "91169e1f5fa4de2eaea3f176461f5dc784796769">
 
 = The Blob object
 
 A blob represents a file. Trees often contain blobs.
 
   blob = tree.contents.first
-  # =&gt; #&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;
+  # => #<Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666">
 
 A blob has certain attributes.
 
   blob.id
-  # =&gt; "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"
+  # => "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"
 
   blob.name
-  # =&gt; "README.txt"
+  # => "README.txt"
 
   blob.mode
-  # =&gt; "100644"
+  # => "100644"
 
   blob.size
-  # =&gt; 7726
+  # => 7726
 
 You can get the data of a blob as a string.
 
   blob.data
-  # =&gt; "Grit is a library to ..."
+  # => "Grit is a library to ..."
 
 You can also get a blob directly from the repo if you know its name.
 
   repo.blob("4ebc8aea50e0a67e000ba29a30809d0a7b9b2666")
-  # =&gt; #&lt;Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666"&gt;
+  # => #<Grit::Blob "4ebc8aea50e0a67e000ba29a30809d0a7b9b2666">
 
 == LICENSE:
 
@@ -209,3 +210,4 @@ IN NO EVENT SHALL THE AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY
 CLAIM, DAMAGES OR OTHER LIABILITY, WHETHER IN AN ACTION OF CONTRACT,
 TORT OR OTHERWISE, ARISING FROM, OUT OF OR IN CONNECTION WITH THE
 SOFTWARE OR THE USE OR OTHER DEALINGS IN THE SOFTWARE.
+</notextile>
