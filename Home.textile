@@ -1,21 +1,22 @@
 grit
-    by Tom Preston-Werner, Chris Wanstrath
+    by *Tom Preston-Werner*, *Chris Wanstrath*
+
     http://github.com/mojombo/grit/wikis
 
-h2. DESCRIPTION:
+h3. DESCRIPTION:
 
 Grit is a Ruby library for extracting information from a git repository in and
 object oriented manner.
 
-h2. REQUIREMENTS:
+h3. REQUIREMENTS:
 
-* git (http://git.or.cz) tested with 1.5.3.4
+* git ("http://git.or.cz":http://git.or.cz) tested with 1.5.3.4
 
-h2. INSTALL:
+h3. INSTALL:
 
 sudo gem install grit
 
-h2. SOURCE:
+h3. SOURCE:
 
 Grit's git repo is available on GitHub, which can be browsed at:
 
@@ -23,7 +24,7 @@ http://github.com/mojombo/grit
 
 and cloned from:
 
-git://github.com/mojombo/grit.git
+"git://github.com/mojombo/grit.git":git://github.com/mojombo/grit.git
 
 h2. USAGE:
 
@@ -50,20 +51,20 @@ h3. Getting a list of commits
 From the Repo object, you can get a list of commits as an array of Commit
 objects.
 
-  repo.commits
-  # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
+  @repo.commits@
+<pre>  # =&gt; [#&lt;Grit::Commit "e80bbd2ce67651aa18e57fb0b43618ad4baf7750"&gt;,
         #&lt;Grit::Commit "91169e1f5fa4de2eaea3f176461f5dc784796769"&gt;,
         #&lt;Grit::Commit "038af8c329ef7c1bae4568b98bd5c58510465493"&gt;,
         #&lt;Grit::Commit "40d3057d09a7a4d61059bca9dca5ae698de58cbe"&gt;,
         #&lt;Grit::Commit "4ea50f4754937bf19461af58ce3b3d24c77311d9"&gt;]
-
+</pre>        
 Called without arguments, Repo#commits returns a list of up to ten commits
 reachable by the master branch (starting at the latest commit). You can ask
 for commits beginning at a different branch, commit, tag, etc.
 
-  repo.commits('mybranch')
-  repo.commits('40d3057d09a7a4d61059bca9dca5ae698de58cbe')
-  repo.commits('v0.1')
+  @repo.commits('mybranch')@
+  @repo.commits('40d3057d09a7a4d61059bca9dca5ae698de58cbe')@
+  @repo.commits('v0.1')@
 
 You can specify the maximum number of commits to return.
 
