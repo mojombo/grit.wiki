@@ -1,6 +1,6 @@
 h2. grit
 
-by *Tom Preston-Werner*, *Chris Wanstrath*
+by *Tom Preston-Werner*, *Scott Chacon*, *Chris Wanstrath*
 
 "http://github.com/mojombo/grit/wikis":http://github.com/mojombo/grit/wikis
 
